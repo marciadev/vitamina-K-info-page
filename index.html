@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vitamina K — Beneficios, funciones y por qué es esencial</title>
+    <meta name="description" content="Descubre la Vitamina K: el nutriente clave para la fijación del calcio en los huesos, la protección de las arterias contra la calcificación y sus sinergias esenciales.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Background glow shapes for ambient modern look -->
+    <div class="glow-bg glow-green"></div>
+    <div class="glow-bg glow-orange"></div>
+
+    <!-- Header Navigation -->
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo">
+                <span class="logo-icon">🧬</span>
+                <span class="logo-text">Vitamina <span class="accent-k">K</span></span>
+            </div>
+            <nav class="nav-links">
+                <a href="#que-es" class="nav-link">¿Qué es?</a>
+                <a href="#beneficios" class="nav-link">Beneficios</a>
+                <a href="#gps-calcio" class="nav-link">GPS del Calcio</a>
+                <a href="#salud-arterial" class="nav-link">Salud Arterial</a>
+                <a href="#fuentes" class="nav-link">Fuentes</a>
+                <a href="#calculadora" class="btn-nav">Suplementación</a>
+            </nav>
+            <button id="theme-toggle" class="theme-toggle" aria-label="Cambiar tema">
+                <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m12.728 12.728l.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z" />
+                </svg>
+                <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <main class="content-wrapper">
+        <!-- Hero Section -->
+        <section id="hero" class="hero-section">
+            <div class="hero-content">
+                <span class="badge-new animate-pulse">Nutrición & Ciencia</span>
+                <h1 class="hero-title">Vitamina K: El Héroe Silencioso de Tu Salud</h1>
+                <p class="hero-subtitle">El nutriente liposoluble fundamental que dirige el calcio hacia tus huesos y protege tus arterias de la calcificación cardiovascular.</p>
+                <div class="hero-actions">
+                    <a href="#gps-calcio" class="btn btn-primary">Entender el GPS del Calcio</a>
+                    <a href="#fuentes" class="btn btn-secondary">Fuentes de Alimentos</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <!-- Visual interaction container for K1 vs K2 -->
+                <div class="k-types-card glass-panel">
+                    <h3 class="card-title">Dos formas, diferentes misiones</h3>
+                    <div class="k-type-switch">
+                        <button id="btn-k1" class="k-switch-btn active" data-type="k1">Vitamina K1</button>
+                        <button id="btn-k2" class="k-switch-btn" data-type="k2">Vitamina K2</button>
+                    </div>
+                    <div class="k-type-content" id="k-content-display">
+                        <div class="k-type-detail" id="k1-detail">
+                            <div class="k-icon bg-green-opacity">🟩</div>
+                            <h4>Filoquinona (K1)</h4>
+                            <p class="description">Presente principalmente en vegetales de hojas verdes. Su función principal se centra en el hígado, donde activa los factores de coagulación sanguínea indispensables para prevenir hemorragias.</p>
+                            <ul class="k-highlights">
+                                <li><span>✔</span> Alta concentración en Espinaca, Acelga y Kale.</li>
+                                <li><span>✔</span> Rápida absorción y metabolismo hepático.</li>
+                                <li><span>✔</span> Clave para una coagulación saludable.</li>
+                            </ul>
+                        </div>
+                        <div class="k-type-detail hidden" id="k2-detail">
+                            <div class="k-icon bg-orange-opacity">🟧</div>
+                            <h4>Menaquinona (K2)</h4>
+                            <p class="description">Presente en alimentos fermentados y productos de origen animal. Es la variante más crucial para la protección de arterias y el fortalecimiento de los huesos, ya que permanece más tiempo en circulación.</p>
+                            <ul class="k-highlights">
+                                <li><span>✔</span> Abundante en Natto y Quesos maduros.</li>
+                                <li><span>✔</span> Activa proteínas protectoras sistémicas.</li>
+                                <li><span>✔</span> Esencial para huesos y flexibilidad arterial.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Intro Section "Qué es" -->
+        <section id="que-es" class="intro-section section-padding">
+            <div class="intro-layout">
+                <div class="intro-text-block">
+                    <span class="section-tagline">Concepto Clave</span>
+                    <h2 class="section-title">¿Qué es la Vitamina K?</h2>
+                    <p class="hero-subtitle" style="margin-bottom: 20px;">La vitamina K es un cofactor enzimático esencial soluble en grasa.</p>
+                    <p style="margin-bottom: 16px; font-size: 1.05rem;">Su función principal es activar proteínas específicas a través de la <strong>carboxilación</strong>, un proceso biológico que actúa como un interruptor de encendido para que las proteínas puedan unirse al calcio y realizar sus funciones vitales.</p>
+                    <p style="font-size: 1.05rem;">Este nutriente actúa como la aduana del calcio en el cuerpo humano, decidiendo si se acumula en tus huesos de forma segura o si obstruye tus vasos sanguíneos.</p>
+                </div>
+                <div class="intro-image-container">
+                    <img src="importance-of-vk.png" alt="Importancia de la Vitamina K en el cuerpo" class="intro-img">
+                </div>
+            </div>
+            <div class="grid-features">
+                <div class="feature-card glass-panel hover-grow">
+                    <div class="feature-icon">🩸</div>
+                    <h3>Coagulación Sanguínea</h3>
+                    <p>Mantiene el equilibrio homeostático activando factores de coagulación en el hígado para evitar sangrados innecesarios.</p>
+                </div>
+                <div class="feature-card glass-panel hover-grow">
+                    <div class="feature-icon">🦴</div>
+                    <h3>Salud Ósea</h3>
+                    <p>Fija el calcio de forma segura en la matriz ósea, aumentando la densidad de los huesos y previniendo la osteoporosis.</p>
+                </div>
+                <div class="feature-card glass-panel hover-grow">
+                    <div class="feature-icon">❤️</div>
+                    <h3>Protección Cardiovascular</h3>
+                    <p>Previene activamente la calcificación e insufla elasticidad en las arterias, protegiendo al corazón de enfermedades coronarias.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 1: Beneficios para los Huesos -->
+        <section id="beneficios" class="bone-section section-padding">
+            <div class="section-grid">
+                <div class="section-text">
+                    <span class="section-tagline">1. Robustez Estructural</span>
+                    <h2 class="section-title">Beneficios para los Huesos y Dientes</h2>
+                    <p class="section-desc">La vitamina K actúa como la llave maestra que fija el calcio en el tejido esquelético. Sin ella, el calcio absorbido simplemente flota en el torrente sanguíneo sin rumbo.</p>
+                    
+                    <div class="protein-feature">
+                        <div class="protein-badge">Proteína Clave</div>
+                        <h3>Osteocalcina: El Constructor del Hueso</h3>
+                        <p>Producida por los <strong>osteoblastos</strong> (las células encargadas de construir hueso), la osteocalcina nace inactiva. La vitamina K la activa mediante el proceso de <strong>carboxilación</strong>. Una vez activada, la osteocalcina tiene la capacidad de atrapar el calcio y fijarlo en la estructura ósea.</p>
+                    </div>
+
+                    <div class="results-grid">
+                        <div class="result-item">
+                            <span class="result-number">✔</span>
+                            <div>
+                                <h4>Huesos más densos</h4>
+                                <p>Mayor resistencia frente al desgaste.</p>
+                            </div>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-number">✔</span>
+                            <div>
+                                <h4>Menor riesgo de fracturas</h4>
+                                <p>Especialmente crítico en la edad madura.</p>
+                            </div>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-number">✔</span>
+                            <div>
+                                <h4>Mineralización dental</h4>
+                                <p>Dientes más fuertes desde el interior.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bone-image-container">
+                        <img src="running.png" alt="Estilo de vida activo y huesos sanos" class="bone-illustration-img">
+                    </div>
+                </div>
+                
+                <div class="section-visual">
+                    <!-- Interactive Simulation 1: Osteocalcina Activation -->
+                    <div class="simulator-card glass-panel">
+                        <div class="simulator-header">
+                            <span class="sim-badge">Simulador Interactivo 1</span>
+                            <h3>Laboratorio Óseo: Activación de Osteocalcina</h3>
+                            <p>Presiona el botón para carboxilar (activar) la osteocalcina con Vitamina K2 y observa cómo captura el calcio libre para fortalecer el hueso.</p>
+                        </div>
+                        
+                        <div class="sim-canvas-container" id="osteocalcin-sim-container">
+                            <div class="bone-target" id="bone-target-element">
+                                <span class="bone-label">MATRIZ ÓSEA</span>
+                            </div>
+                            
+                            <!-- Floating Calcium Ions and Inactive Osteocalcin will be rendered dynamically -->
+                            <div class="sim-particles-area" id="particles-area"></div>
+                            
+                            <div class="sim-status-banner" id="sim-status-banner-1">
+                                Estado: <span class="status-val inactive-text">Osteocalcina Inactiva (Calcio Libre)</span>
+                            </div>
+                        </div>
+                        
+                        <div class="sim-controls">
+                            <button id="btn-activate-k2" class="btn btn-primary btn-block">
+                                <span class="btn-icon">⚡</span> Activar Vitamina K2 (Carboxilar)
+                            </button>
+                            <button id="btn-reset-sim-1" class="btn btn-text btn-block hidden">Reiniciar Simulación</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: El GPS del Calcio (Sinergia) -->
+        <section id="gps-calcio" class="gps-section section-padding">
+            <div class="section-header text-center">
+                <span class="section-tagline">2. Sinergia Nutricional</span>
+                <h2 class="section-title">El "GPS del Calcio": Calcio + D3 + B3</h2>
+                <p class="section-desc">Tomar calcio de forma aislada o junto con Vitamina D3 es un paso a medias. Descubre cómo la Vitamina K actúa como el sistema de navegación definitivo para evitar depósitos dañinos en tu cuerpo.</p>
+            </div>
+
+            <div class="gps-container-layout">
+                <div class="gps-visual-panel glass-panel">
+                    <div class="gps-selector">
+                        <button id="btn-gps-no-k" class="gps-mode-btn alert-mode active">
+                            <span>❌</span> Sin Vitamina K
+                        </button>
+                        <button id="btn-gps-yes-k" class="gps-mode-btn success-mode">
+                            <span>🟢</span> Con Vitamina K
+                        </button>
+                    </div>
+
+                    <div class="gps-animation-screen" id="gps-screen">
+                        <!-- Interactive SVG Diagram showing blood stream and bone -->
+                        <div class="gps-svg-container">
+                            <svg viewBox="0 0 600 350" fill="none" xmlns="http://www.w3.org/2000/svg" id="gps-svg">
+                                <!-- Upper: Blood vessel / Artery -->
+                                <rect x="30" y="50" width="540" height="70" rx="10" fill="var(--artery-bg)" stroke="var(--artery-border)" stroke-width="2" id="svg-artery-bg" />
+                                <text x="50" y="90" fill="var(--text-muted)" font-family="Outfit" font-size="12" font-weight="600">ARTERIA / TORRENTE SANGUÍNEO</text>
+                                
+                                <!-- Lower: Bone -->
+                                <path d="M100 240 C100 220, 130 220, 150 230 C200 235, 400 235, 450 230 C470 220, 500 220, 500 240 C500 260, 470 260, 450 250 C400 245, 200 245, 150 250 C130 260, 100 260, 100 240 Z" fill="var(--bone-bg)" stroke="var(--bone-border)" stroke-width="2" id="svg-bone-bg" />
+                                <text x="250" y="275" fill="var(--text-muted)" font-family="Outfit" font-size="12" font-weight="600">HUESOS Y DIENTES</text>
+
+                                <!-- Active Shields / Transits -->
+                                <circle cx="300" cy="180" r="18" fill="var(--accent-k2)" fill-opacity="0.2" stroke="var(--accent-k2)" stroke-width="2" id="gps-node-k" class="hidden" />
+                                <text x="294" y="184" fill="var(--accent-k2)" font-family="Outfit" font-size="14" font-weight="800" id="gps-node-text" class="hidden">K</text>
+                                
+                                <path d="M 300 85 Q 300 150 300 235" stroke="var(--text-muted)" stroke-width="2" stroke-dasharray="5 5" id="calcium-path-k" class="hidden" />
+                                
+                                <!-- Endpoints visualizers -->
+                                <g id="artery-plaques"></g>
+                                <g id="calcium-particles"></g>
+                            </svg>
+                        </div>
+                        <div class="gps-overlay-message" id="gps-status-msg">
+                            <span class="warning-marker">⚠</span> El calcio no sabe a dónde ir. Comienza a incrustarse en las paredes de las arterias, dañando tu salud cardiovascular.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gps-info-panel">
+                    <div class="info-block glass-panel">
+                        <div class="icon">🔹</div>
+                        <div>
+                            <h3>El peligro del Calcio sin control</h3>
+                            <p>Sin Vitamina K, el calcio absorbido mediante suplementos o la dieta puede depositarse en lugares equivocados como <strong>arterias, riñones (cálculos) y tejidos blandos</strong>.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-block glass-panel">
+                        <div class="icon">🔹</div>
+                        <div>
+                            <h3>Las proteínas "GPS"</h3>
+                            <p>La Vitamina K activa dos proteínas de transporte críticas:</p>
+                            <ul>
+                                <li><strong>Osteocalcina:</strong> Envía y adhiere el calcio a la estructura ósea.</li>
+                                <li><strong>MGP (Matrix Gla Protein):</strong> Impide que el calcio se adhiera a las arterias, manteniéndolas libres.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="info-block glass-panel synergy-highlight">
+                        <div class="icon">⚡</div>
+                        <div>
+                            <h3>El factor Vitamina B3 y D3</h3>
+                            <p>La <strong>Vitamina D3</strong> maximiza la absorción del calcio, y la <strong>Vitamina B3 (Niacina)</strong> acelera procesos metabólicos que incrementan la demanda de proteínas dependientes de Vitamina K. Por lo tanto, si suplementas Calcio, D3 o B3, la **Vitamina K2** es obligatoria para balancear el ciclo celular.</p>
+                        </div>
+                    </div>
+                    <div class="synergy-image-card">
+                        <img src="k-d3-calcium.png" alt="Esquema de sinergia entre Calcio, Vitamina D3 y Vitamina K2" class="synergy-img">
+                        <div class="image-caption">Sinergia D3 + K2: La D3 absorbe el Calcio y crea las proteínas; la K2 las activa.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Salud Arterial (Cardiovascular) -->
+        <section id="salud-arterial" class="artery-section section-padding">
+            <div class="section-grid reverse-grid">
+                <div class="section-visual">
+                    <!-- Interactive Simulation 3: Artery Calcification Slider -->
+                    <div class="simulator-card glass-panel">
+                        <div class="simulator-header">
+                            <span class="sim-badge">Simulador Interactivo 2</span>
+                            <h3>Flexibilidad Arterial & Calcificación</h3>
+                            <p>Modifica el nivel de Vitamina K en tu cuerpo con el slider para observar los cambios en el flujo de sangre y la rigidez de la arteria.</p>
+                        </div>
+
+                        <div class="artery-sim-container">
+                            <div class="artery-visualizer" id="artery-view">
+                                <!-- Dynamic layers representing arterial lining, calcium blocks, and blood cells -->
+                                <div class="artery-wall-top" id="wall-top"></div>
+                                <div class="blood-stream" id="blood-flow-area"></div>
+                                <div class="artery-wall-bottom" id="wall-bottom"></div>
+                            </div>
+                            <div class="artery-stats">
+                                <div class="stat-card">
+                                    <span class="stat-label">Elasticidad</span>
+                                    <span class="stat-value" id="elasticity-val">20% (Muy Rígida)</span>
+                                </div>
+                                <div class="stat-card">
+                                    <span class="stat-label">Flujo Sanguíneo</span>
+                                    <span class="stat-value" id="blood-flow-val">Restringido</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="slider-control-group">
+                            <div class="slider-labels">
+                                <span>Deficiencia Crítica</span>
+                                <span>Nivel Saludable</span>
+                            </div>
+                            <input type="range" id="k-level-slider" class="range-slider" min="0" max="100" value="20" aria-label="Nivel de Vitamina K">
+                            <div class="slider-current-state text-center">
+                                Estado Actual: <strong id="slider-state-label">Deficiencia</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-text">
+                    <span class="section-tagline">3. Protección Vascular</span>
+                    <h2 class="section-title">Cómo evita la calcificación arterial</h2>
+                    <p class="section-desc">La acumulación de calcio en los vasos sanguíneos es uno de los factores de envejecimiento cardiovascular más severos. La Vitamina K actúa como un escudo biológico protector.</p>
+
+                    <div class="protein-feature bg-red-opacity">
+                        <div class="protein-badge bg-danger">Escudo Cardíaco</div>
+                        <h3>MGP: Matrix Gla Protein</h3>
+                        <p>La proteína **MGP** es el inhibidor más potente de la calcificación arterial conocido en el cuerpo. Al ser activada por la Vitamina K, inhibe activamente la cristalización del calcio en el cartílago y las paredes arteriales, manteniéndolas flexibles y sanas.</p>
+                    </div>
+
+                    <div class="warning-box glass-panel">
+                        <h4>La Deficiencia Aumenta el Riesgo de:</h4>
+                        <ul class="danger-list">
+                            <li><strong>Hipertensión:</strong> Por el endurecimiento de las paredes arteriales que deben soportar mayor presión.</li>
+                            <li><strong>Aterosclerosis:</strong> La calcificación acelera la acumulación de placa lipídica.</li>
+                            <li><strong>Enfermedad Coronaria:</strong> Obstrucción de las arterias principales que irrigan al corazón.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Fuentes Alimentarias -->
+        <section id="fuentes" class="food-section section-padding">
+            <div class="section-header text-center">
+                <span class="section-tagline">4. Nutrición Práctica</span>
+                <h2 class="section-title">Fuentes Naturales de Vitamina K</h2>
+                <p class="section-desc" style="margin-bottom: 24px;">Asegura tu ingesta diaria combinando fuentes vegetales (ricas en K1) con fuentes fermentadas y de origen animal (ricas en K2).</p>
+            </div>
+
+            <div class="food-intro-layout">
+                <div class="food-intro-img-container">
+                    <img src="vitamin-sources.jpg" alt="Fuentes de Vitamina K en alimentos" class="food-main-img">
+                </div>
+                <div class="food-intro-text">
+                    <h3>¿Cómo asimilar mejor la Vitamina K?</h3>
+                    <p>Al ser una vitamina <strong>liposoluble</strong> (soluble en grasa), la Vitamina K requiere de la presencia de grasas saludables en la misma comida para ser absorbida de manera de manera óptima por el intestino.</p>
+                    <p>La <strong>Vitamina K1</strong> de las hojas verdes tiene una tasa de absorción relativamente baja (alrededor del 10%), pero añadir grasas como aceite de oliva o aguacate multiplica su absorción.</p>
+                    <p>La <strong>Vitamina K2</strong> se encuentra en matrices grasas (queso, yema, hígado), por lo que su absorción es naturalmente mucho más alta y permanece circulando en sangre por varios días.</p>
+                </div>
+            </div>
+
+            <div class="filter-controls-container text-center" style="margin-bottom: 30px; display: flex; justify-content: center;">
+                <div class="filter-controls" style="margin: 0;">
+                    <button class="filter-btn active" data-filter="all">Todos los Alimentos</button>
+                    <button class="filter-btn" data-filter="k1">Vitamina K1 (Vegetales)</button>
+                    <button class="filter-btn" data-filter="k2">Vitamina K2 (Huesos/Arterias)</button>
+                </div>
+            </div>
+
+            <div class="food-grid" id="food-grid-container">
+                <!-- Food items will be dynamic but predefined for excellent render -->
+                <div class="food-card glass-panel" data-type="k1">
+                    <span class="food-icon">🥬</span>
+                    <div class="food-info">
+                        <span class="food-badge badge-k1">Vitamina K1</span>
+                        <h3>Espinaca</h3>
+                        <p>Excelente fuente de filoquinona. Ideal para la salud de coagulación. Se absorbe mejor cocida y con grasas saludables.</p>
+                        <div class="food-density">Densidad: <strong class="text-green">Muy Alta</strong></div>
+                    </div>
+                </div>
+
+                <div class="food-card glass-panel" data-type="k1">
+                    <span class="food-icon">🌿</span>
+                    <div class="food-info">
+                        <span class="food-badge badge-k1">Vitamina K1</span>
+                        <h3>Kale (Col Rizada)</h3>
+                        <p>Súper alimento cargado de K1 y antioxidantes. Combínalo con aceite de oliva para maximizar su biodisponibilidad.</p>
+                        <div class="food-density">Densidad: <strong class="text-green">Muy Alta</strong></div>
+                    </div>
+                </div>
+
+                <div class="food-card glass-panel" data-type="k1">
+                    <span class="food-icon">🥬</span>
+                    <div class="food-info">
+                        <span class="food-badge badge-k1">Vitamina K1</span>
+                        <h3>Acelga</h3>
+                        <p>Aporta un excelente perfil de K1 para la salud sanguínea diaria y el soporte básico de la síntesis de proteínas.</p>
+                        <div class="food-density">Densidad: <strong class="text-green">Alta</strong></div>
+                    </div>
+                </div>
+
+                <div class="food-card glass-panel" data-type="k1">
+                    <span class="food-icon">🥦</span>
+                    <div class="food-info">
+                        <span class="food-badge badge-k1">Vitamina K1</span>
+                        <h3>Brócoli</h3>
+                        <p>Además de fibra y vitamina C, aporta una cantidad notable de K1 que complementa tu nutrición diaria de forma deliciosa.</p>
+                        <div class="food-density">Densidad: <strong class="text-green">Media-Alta</strong></div>
+                    </div>
+                </div>
+
+                <div class="food-card glass-panel" data-type="k1">
+                    <span class="food-icon">🌱</span>
+                    <div class="food-info">
+                        <span class="food-badge badge-k1">Vitamina K1</span>
+                        <h3>Perejil</h3>
+                        <p>Una hierba aromática con concentraciones masivas de Vitamina K1. Una pequeña pizca cruda aporta una gran dosis.</p>
+                        <div class="food-density">Densidad: <strong class="text-green">Alta</strong></div>
+                    </div>
+                </div>
+
+                <div class="food-card glass-panel" data-type="k2">
+                    <span class="food-icon">🥣</span>
+                    <div class="food-info">
+                        <span class="food-badge badge-k2">Vitamina K2 (MK-7)</span>
+                        <h3>Natto (Soja Fermentada)</h3>
+                        <p>La fuente alimenticia más rica del planeta en Vitamina K2 (especialmente la forma MK-7). Esencial en la longevidad japonesa.</p>
+                        <div class="food-density">Densidad: <strong class="text-orange">Excepcional</strong></div>
+                    </div>
+                </div>
+
+                <div class="food-card glass-panel" data-type="k2">
+                    <span class="food-icon">🧀</span>
+                    <div class="food-info">
+                        <span class="food-badge badge-k2">Vitamina K2 (MK-4/MK-9)</span>
+                        <h3>Quesos Curados</h3>
+                        <p>Los quesos fermentados (como Gouda, Gruyère) contienen bacterias productoras de K2 que asisten a huesos y arterias.</p>
+                        <div class="food-density">Densidad: <strong class="text-orange">Alta</strong></div>
+                    </div>
+                </div>
+
+                <div class="food-card glass-panel" data-type="k2">
+                    <span class="food-icon">🥚</span>
+                    <div class="food-info">
+                        <span class="food-badge badge-k2">Vitamina K2</span>
+                        <h3>Yema de Huevo</h3>
+                        <p>La yema contiene grasas saludables solubles y Vitamina K2 natural que promueve la asimilación idónea del calcio.</p>
+                        <div class="food-density">Densidad: <strong class="text-orange">Media</strong></div>
+                    </div>
+                </div>
+
+                <div class="food-card glass-panel" data-type="k2">
+                    <span class="food-icon">🥩</span>
+                    <div class="food-info">
+                        <span class="food-badge badge-k2">Vitamina K2</span>
+                        <h3>Hígado de Pollo/Vaca</h3>
+                        <p>Un órgano denso en nutrientes que almacena cantidades saludables de K2 utilizables por los tejidos periféricos.</p>
+                        <div class="food-density">Densidad: <strong class="text-orange">Media-Alta</strong></div>
+                    </div>
+                </div>
+
+                <div class="food-card glass-panel" data-type="k2">
+                    <span class="food-icon">🧈</span>
+                    <div class="food-info">
+                        <span class="food-badge badge-k2">Vitamina K2</span>
+                        <h3>Manteca de Pastura</h3>
+                        <p>Proveniente de vacas alimentadas con pasto fresco (que metabolizan K1 en K2). Contiene el factor "activador X" original.</p>
+                        <div class="food-density">Densidad: <strong class="text-orange">Media</strong></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Suplementación Quiz -->
+        <section id="calculadora" class="quiz-section section-padding">
+            <div class="quiz-container glass-panel">
+                <div class="quiz-header text-center">
+                    <span class="section-tagline">5. Autoevaluación Informativa</span>
+                    <h2 class="section-title">¿Necesitas Suplementación de Vitamina K?</h2>
+                    <p class="section-desc">Descubre si tus hábitos alimentarios y de suplementación actuales hacen aconsejable añadir Vitamina K (particularmente K2 MK-7) a tu rutina diaria.</p>
+                </div>
+
+                <!-- Quiz Progress Bar -->
+                <div class="quiz-progress-bar-container">
+                    <div class="quiz-progress-bar" id="quiz-progress" style="width: 20%;"></div>
+                </div>
+
+                <div class="quiz-body">
+                    <!-- Steps wrapper -->
+                    <div id="quiz-step-1" class="quiz-step active">
+                        <h3 class="quiz-question">1. ¿Con qué frecuencia consumes vegetales de hoja verde (espinaca, kale, acelga, brócoli)?</h3>
+                        <div class="quiz-options">
+                            <button class="quiz-opt-btn" data-value="high">Diariamente o casi todos los días</button>
+                            <button class="quiz-opt-btn" data-value="medium">De 2 a 3 veces por semana</button>
+                            <button class="quiz-opt-btn" data-value="low">Rara vez o nunca</button>
+                        </div>
+                    </div>
+
+                    <div id="quiz-step-2" class="quiz-step hidden">
+                        <h3 class="quiz-question">2. ¿Consumes habitualmente alimentos fermentados como natto, quesos curados o yemas de huevo de pastura?</h3>
+                        <div class="quiz-options">
+                            <button class="quiz-opt-btn" data-value="high">Sí, consumo alguno de ellos a diario</button>
+                            <button class="quiz-opt-btn" data-value="medium">Ocasionalmente (pocas veces al mes)</button>
+                            <button class="quiz-opt-btn" data-value="low">Casi nunca o los evito</button>
+                        </div>
+                    </div>
+
+                    <div id="quiz-step-3" class="quiz-step hidden">
+                        <h3 class="quiz-question">3. ¿Actualmente tomas suplementos de Calcio o de Vitamina D3?</h3>
+                        <div class="quiz-options">
+                            <button class="quiz-opt-btn" data-value="d3-calcio">Sí, tomo ambos suplementos</button>
+                            <button class="quiz-opt-btn" data-value="only-d3">Tomo solo Vitamina D3</button>
+                            <button class="quiz-opt-btn" data-value="only-calcio">Tomo solo Calcio</button>
+                            <button class="quiz-opt-btn" data-value="none">No tomo ninguno de ellos</button>
+                        </div>
+                    </div>
+
+                    <div id="quiz-step-4" class="quiz-step hidden">
+                        <h3 class="quiz-question">4. ¿Tomas actualmente o tienes planeado suplementar con Vitamina B3 (Niacina)?</h3>
+                        <div class="quiz-options">
+                            <button class="quiz-opt-btn" data-value="yes">Sí, consumo B3 regularmente</button>
+                            <button class="quiz-opt-btn" data-value="no">No consumo B3 en suplemento</button>
+                        </div>
+                    </div>
+
+                    <div id="quiz-step-5" class="quiz-step hidden">
+                        <h3 class="quiz-question">5. ¿Cuál es tu principal meta de salud actual?</h3>
+                        <div class="quiz-options">
+                            <button class="quiz-opt-btn text-left" data-value="bones">Fortalecer mis huesos y salud dental</button>
+                            <button class="quiz-opt-btn text-left" data-value="cardio">Proteger mi sistema circulatorio y cardiovascular</button>
+                            <button class="quiz-opt-btn text-left" data-value="general">Bienestar general y prevención activa</button>
+                        </div>
+                    </div>
+
+                    <!-- Results section -->
+                    <div id="quiz-result" class="quiz-result-panel hidden">
+                        <div class="result-status-card">
+                            <div class="result-score-gauge">
+                                <span class="gauge-label">Recomendación:</span>
+                                <span class="gauge-value" id="recommendation-badge">Altamente Aconsejable</span>
+                            </div>
+                            <h3 id="result-title">Sinergia e Integración Necesaria</h3>
+                            <p id="result-text" class="result-summary-text"></p>
+                        </div>
+
+                        <div class="supplement-details">
+                            <h4>Pautas científicas a tener en cuenta:</h4>
+                            <div class="details-cards">
+                                <div class="detail-subcard">
+                                    <h5>💎 Forma recomendada</h5>
+                                    <p>La **Vitamina K2 MK-7** (Menaquinona-7) posee la vida media más larga en sangre y la mayor efectividad para alcanzar tejidos óseos y arteriales.</p>
+                                </div>
+                                <div class="detail-subcard">
+                                    <h5>🤝 La combinación D3 + K2</h5>
+                                    <p>La D3 aumenta la absorción del calcio y produce proteínas K-dependientes. La K2 activa esas proteínas. Tomar una sin la otra crea desbalance.</p>
+                                </div>
+                                <div class="detail-subcard">
+                                    <h5>⚠️ Nota Médica Importante</h5>
+                                    <p>Si estás tomando anticoagulantes cumarínicos (como Warfarina o Sintrom), la Vitamina K interfiere con su efecto. **Consulta siempre a tu hematólogo** antes de realizar cambios.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button id="btn-restart-quiz" class="btn btn-secondary btn-block">Repetir Autoevaluación</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer Disclaimer & Sources -->
+    <footer class="main-footer">
+        <div class="footer-container">
+            <p class="footer-disclaimer">
+                <strong>Aviso de exención de responsabilidad:</strong> Todo el contenido de este sitio web se proporciona únicamente con fines informativos y educativos. No constituye asesoramiento médico, diagnóstico o tratamiento profesional. Siempre busque el consejo de su médico u otro proveedor de salud calificado con cualquier pregunta que pueda tener con respecto a una condición médica o la suplementación con micronutrientes.
+            </p>
+            <hr class="footer-divider">
+            <div class="footer-bottom">
+                <p>&copy; 2026 Vitamina K Info. Desarrollado con rigurosidad científica y fines de divulgación.</p>
+                <div class="footer-links">
+                    <a href="#hero">Inicio</a>
+                    <a href="#que-es">¿Qué es K?</a>
+                    <a href="#beneficios">Osteocalcina</a>
+                    <a href="#gps-calcio">GPS de Calcio</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="app.js"></script>
+</body>
+</html>
